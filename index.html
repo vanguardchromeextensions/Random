@@ -23,8 +23,7 @@
         title="How much RAM do you need for a Chromebook" frameborder="0"
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
         allowfullscreen></iframe>
-    
-<!-- Visitor input -->
+    <!-- Visitor input -->
 <div style="margin-bottom: 15px;">
   <input type="text" id="youtube-url" placeholder="Paste a YouTube link here..." style="width: 300px; padding: 8px;">
   <button onclick="embedVideo()" style="padding: 8px 15px;">Embed Video</button>
@@ -37,11 +36,18 @@
   function embedVideo() {
     const urlInput = document.getElementById('youtube-url').value;
     const container = document.getElementById('video-container');
+    
+    // Extract the 11-character YouTube video ID
+    const regExp = /(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/;
+    const match = urlInput.match(regExp);
 
+    if (match && match[1]) {
+      const videoId = match[1];
+      
       // Creates the exact iframe code with the visitor's video ID
       container.innerHTML = `
-        <iframe width="560" height="315" src="https://youtube.com/embed/{videoId}
-        title="YouTube video player" frameborder="0"
+        <iframe width="560" height="315" src="https://youtube.com/embed/{videoId}"
+          title="YouTube video player" frameborder="0"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
           allowfullscreen></iframe>
       `;
@@ -50,7 +56,6 @@
     }
   }
 </script>
-
     
 </body>
 
