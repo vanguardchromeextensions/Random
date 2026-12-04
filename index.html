@@ -23,31 +23,34 @@
         title="How much RAM do you need for a Chromebook" frameborder="0"
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
         allowfullscreen></iframe>
-
-    <!-- Input area for the visitor -->
+<!-- Visitor input -->
 <div style="margin-bottom: 15px;">
   <input type="text" id="youtube-url" placeholder="Paste a YouTube link here..." style="width: 300px; padding: 8px;">
   <button onclick="embedVideo()" style="padding: 8px 15px;">Embed Video</button>
 </div>
 
-<!-- Video container -->
-<div id="video-container">
-  <iframe id="youtube-player" width="560" height="315" src="" frameborder="0" allowfullscreen style="display: none;"></iframe>
-</div>
+<!-- Container where the exact iframe will appear -->
+<div id="video-container"></div>
 
 <script>
   function embedVideo() {
     const urlInput = document.getElementById('youtube-url').value;
-    const player = document.getElementById('youtube-player');
+    const container = document.getElementById('video-container');
     
-    // Extracts the 11-character video ID from standard, short (youtu.be), or embed links
+    // Extract the 11-character YouTube video ID
     const regExp = /(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/;
     const match = urlInput.match(regExp);
 
     if (match && match[1]) {
       const videoId = match[1];
-      player.src = `https://youtube.com{videoId}`;
-      player.style.display = 'block'; // Shows the player once a valid link is added
+      
+      // Creates the exact iframe code with the visitor's video ID
+      container.innerHTML = `
+        <iframe width="560" height="315" src="https://youtube.com{videoId}"
+          title="YouTube video player" frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen></iframe>
+      `;
     } else {
       alert('Please enter a valid YouTube link.');
     }
